@@ -94,6 +94,7 @@ function MiniListingCard({ shoe }: { shoe: Shoe }) {
 
   return (
     <Link
+      prefetch={false}
       href={getListingPath(shoe)}
       className="group flex w-[235px] shrink-0 gap-3 rounded-xl border border-white/[0.08] bg-slate-950/55 p-2.5 transition-colors hover:border-teal-400/35 hover:bg-slate-950/80"
     >
@@ -144,6 +145,7 @@ function FindSizeCta({ compact = false }: { compact?: boolean }) {
         )}
       </div>
       <Link
+        prefetch={false}
         href="/looking-for/new"
         className="inline-flex min-h-10 shrink-0 items-center justify-center rounded-lg bg-teal-500 px-4 py-2 text-sm font-semibold text-white transition-colors hover:bg-teal-400"
       >

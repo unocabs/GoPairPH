@@ -80,7 +80,7 @@ export function HomeListingCard({
 
   return (
     <article className="relative flex h-full flex-col overflow-hidden rounded-xl border border-white/[0.08] bg-slate-900/72 shadow-[0_16px_50px_rgba(0,0,0,0.24)] backdrop-blur-sm transition-all hover:-translate-y-0.5 hover:border-teal-400/30 hover:shadow-[0_22px_70px_rgba(0,0,0,0.34),0_0_30px_rgba(20,184,166,0.07)]">
-      <Link href={listingPath} className="group flex flex-1 flex-col">
+      <Link prefetch={false} href={listingPath} className="group flex flex-1 flex-col">
         <div className="relative aspect-square bg-slate-950">
           {imageUrl ? (
             <Image

@@ -28,6 +28,7 @@ import { buildBrowseSections, getBrowseRecommendations, RECOMMENDATION_BATCH_SIZ
 import { getBrowseRotation, orderBrowseRotation } from '@/lib/browseRotation';
 import { BrowseLoadMore } from '@/components/listings/BrowseLoadMore';
 import { withFlashDealPrice } from '@/lib/flashDeals';
+import { hydrateBrowseSections } from '@/lib/browseHydration';
 
 export const metadata: Metadata = {
   title: 'Browse Running Shoes',
@@ -140,7 +141,15 @@ async function getListings(searchParams: BrowsePageProps['searchParams'], profil
   const supabase = createClient();
   let query = supabase
     .from('shoes')
-    .select('*, profiles!shoes_seller_id_fkey(*), shoe_images(*), shops(*), shoe_variants(*)')
+    // Rank the rotation pool without downloading every description, image,
+    // seller profile and shop carousel. Only visible cards are hydrated below.
+    .select(`id, seller_id, brand, model, size_eu, size_us, size_cm, us_size_type,
+      price_php, status, created_at, renewed_at, sponsored_until,
+      quality_flagged_at, running_relevance_flagged,
+      flash_deal_id, flash_deal_price_php, flash_deal_original_price_php, flash_deal_starts_at, flash_deal_ends_at,
+      profiles!shoes_seller_id_fkey(location_city, location_province, location_region),
+      shops(location), shoe_images(id),
+      shoe_variants(size_eu, size_us, size_cm, us_size_type, quantity)`)
     .eq('status', 'active')
     .eq('listed_in_main_feed', true)
     .eq('has_stock', true);
@@ -166,7 +175,7 @@ async function getListings(searchParams: BrowsePageProps['searchParams'], profil
     console.error('[browse] Failed to load listings', error);
     throw new Error('Unable to load marketplace listings right now.');
   }
-  const all = ((data as Shoe[]) ?? []).map(shoe => withFlashDealPrice(shoe));
+  const all = ((data as unknown as Shoe[]) ?? []).map(shoe => withFlashDealPrice(shoe));
 
   // Sort within quality buckets. Image-backed sponsored listings lead, fresh
   // image-backed listings come next, regular image-backed listings rotate in
@@ -246,9 +255,16 @@ export default async function BrowsePage({ searchParams }: BrowsePageProps) {
   // Expanding recommendations adds its own budget so discovery stays populated.
   const expandedVisibleLimit = Math.min(BROWSE_MAX_VISIBLE,
     visibleLimit + (canShowRecommendations ? recommendedLimit - RECOMMENDATION_BATCH_SIZE : 0));
-  const sections = buildBrowseSections(shoes, canShowRecommendations, personalizationBadges, {
+  const rankedSections = buildBrowseSections(shoes, canShowRecommendations, personalizationBadges, {
     recommendationLimit: recommendedLimit,
     visibleLimit: expandedVisibleLimit,
+  });
+  const sections = await hydrateBrowseSections(rankedSections, async ids => {
+    const { data, error } = await createClient().from('shoes')
+      .select('*, profiles!shoes_seller_id_fkey(*), shoe_images(*), shops(*), shoe_variants(*)')
+      .in('id', ids).eq('status', 'active').eq('listed_in_main_feed', true).eq('has_stock', true);
+    if (error) throw new Error('Unable to load marketplace listings right now.');
+    return ((data as Shoe[]) ?? []).map(shoe => withFlashDealPrice(shoe));
   });
   const visibleShoes = sections.flatMap(section => section.shoes);
   const userContext = await getCurrentProfileRequests(profile, visibleShoes.map(s => s.id));

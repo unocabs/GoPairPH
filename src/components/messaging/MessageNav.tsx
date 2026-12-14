@@ -19,7 +19,7 @@ export function MessageNav() {
   useChatUpdates(messagingEnabled && profile?.id ? `inbox:${profile.id}` : null, refresh);
   useEffect(() => { setCount(0); if (messagingEnabled) void refresh(); }, [refresh]);
   if (!messagingEnabled || !profile) return null;
-  return <Link href="/messages" aria-label={`Messages${count ? `, ${count} unread conversations` : ''}`} className="relative inline-flex min-h-11 items-center gap-1 rounded-lg px-2 text-sm font-medium text-gray-200 hover:bg-gray-800">
+  return <Link prefetch={false} href="/messages" aria-label={`Messages${count ? `, ${count} unread conversations` : ''}`} className="relative inline-flex min-h-11 items-center gap-1 rounded-lg px-2 text-sm font-medium text-gray-200 hover:bg-gray-800">
     <svg aria-hidden="true" className="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7"><path d="M5 4h14a2 2 0 012 2v10a2 2 0 01-2 2H9l-6 4V6a2 2 0 012-2z" /></svg>
     <span className="hidden lg:inline">Messages</span>{count > 0 && <span className="rounded-full bg-teal-400 px-1.5 text-xs font-bold text-gray-950">{count > 99 ? '99+' : count}</span>}
   </Link>;

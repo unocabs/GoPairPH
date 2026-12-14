@@ -191,7 +191,7 @@ export function Navbar() {
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <div className="flex h-16 items-center justify-between">
           {/* Logo */}
-          <Link href="/" className="shrink-0 hover:opacity-80 transition-opacity">
+          <Link prefetch={false} href="/" className="shrink-0 hover:opacity-80 transition-opacity">
             <Logo size="md" />
           </Link>
 
@@ -205,16 +205,16 @@ export function Navbar() {
 
           {/* Desktop nav */}
           <div className="hidden md:flex items-center gap-1">
-            <Link href="/browse" className="rounded-lg px-3 py-2 text-sm font-medium text-gray-400 hover:bg-gray-800 hover:text-gray-100 transition-colors">
+            <Link prefetch={false} href="/browse" className="rounded-lg px-3 py-2 text-sm font-medium text-gray-400 hover:bg-gray-800 hover:text-gray-100 transition-colors">
               GP Marketplace
             </Link>
-            <Link href="/price-guide" className="rounded-lg px-3 py-2 text-sm font-medium text-gray-400 hover:bg-gray-800 hover:text-gray-100 transition-colors">
+            <Link prefetch={false} href="/price-guide" className="rounded-lg px-3 py-2 text-sm font-medium text-gray-400 hover:bg-gray-800 hover:text-gray-100 transition-colors">
               Check my Resale Price
             </Link>
-            <Link href="/looking-for" className="rounded-lg px-3 py-2 text-sm font-medium text-gray-400 hover:bg-gray-800 hover:text-gray-100 transition-colors">
+            <Link prefetch={false} href="/looking-for" className="rounded-lg px-3 py-2 text-sm font-medium text-gray-400 hover:bg-gray-800 hover:text-gray-100 transition-colors">
               Looking For
             </Link>
-            <Link href="/listings/new" className="ml-2">
+            <Link prefetch={false} href="/listings/new" className="ml-2">
               <Button size="sm">+ List a Shoe</Button>
             </Link>
             <GpCoinPill
@@ -272,15 +272,17 @@ export function Navbar() {
                         <p className="text-xs text-gray-500 truncate">{user.email}</p>
                       </div>
                       <Link
+                        prefetch={false}
                         href="/profile"
                         onClick={() => setMenuOpen(false)}
                         className="flex items-center gap-2 px-4 py-2 text-sm text-gray-300 hover:bg-gray-800 hover:text-gray-100"
                       >
                         My Profile
                       </Link>
-                      <Link href="/buying" onClick={() => setMenuOpen(false)} className="flex min-h-11 items-center px-4 py-2 text-sm font-semibold text-teal-300 hover:bg-gray-800">My Buying</Link>
+                      <Link prefetch={false} href="/buying" onClick={() => setMenuOpen(false)} className="flex min-h-11 items-center px-4 py-2 text-sm font-semibold text-teal-300 hover:bg-gray-800">My Buying</Link>
                       {ownedShopSlug && (
                         <Link
+                          prefetch={false}
                           href="/shop/dashboard"
                           onClick={() => setMenuOpen(false)}
                           className="flex items-center gap-2 px-4 py-2 text-sm text-teal-300 hover:bg-gray-800 hover:text-teal-200"
@@ -295,6 +297,8 @@ export function Navbar() {
                       {(
 
                         <Link
+
+                          prefetch={false}
                           href="/profile?tab=purchases"
                           onClick={() => setMenuOpen(false)}
                           className="flex items-center justify-between gap-2 px-4 py-2 text-sm text-gray-200 hover:bg-gray-800"
@@ -314,6 +318,8 @@ export function Navbar() {
                       {(
 
                         <Link
+
+                          prefetch={false}
                           href="/buying?tab=offers"
                           onClick={() => setMenuOpen(false)}
                           className="flex items-center justify-between gap-2 px-4 py-2 text-sm text-gray-200 hover:bg-gray-800"
@@ -331,6 +337,7 @@ export function Navbar() {
                       )}
                       {profile?.is_admin && (
                         <Link
+                          prefetch={false}
                           href="/admin"
                           onClick={() => setMenuOpen(false)}
                           className="flex items-center justify-between gap-2 px-4 py-2 text-sm text-amber-400 hover:bg-gray-800"
@@ -396,17 +403,17 @@ export function Navbar() {
         {/* Mobile menu */}
         {mobileOpen && (
           <div className="md:hidden border-t border-gray-800 py-3 flex flex-col gap-1">
-            <Link href="/browse" onClick={() => setMobileOpen(false)} className="rounded-lg px-3 py-2 text-sm font-medium text-gray-300 hover:bg-gray-800">GP Marketplace</Link>
-            <Link href="/flash-deals" onClick={() => setMobileOpen(false)} className="min-h-11 rounded-lg px-3 py-3 text-sm font-semibold text-amber-200 hover:bg-gray-800">⚡ Flash Deals</Link>
-            <Link href="/price-guide" onClick={() => setMobileOpen(false)} className="rounded-lg px-3 py-2 text-sm font-medium text-gray-300 hover:bg-gray-800">Check my Resale Price</Link>
-            <Link href="/looking-for" onClick={() => setMobileOpen(false)} className="rounded-lg px-3 py-2 text-sm font-medium text-gray-300 hover:bg-gray-800">Looking For</Link>
-            <Link href="/listings/new" onClick={() => setMobileOpen(false)} className="rounded-lg px-3 py-2 text-sm font-semibold text-teal-400 hover:bg-gray-800">+ List a Shoe</Link>
+            <Link prefetch={false} href="/browse" onClick={() => setMobileOpen(false)} className="rounded-lg px-3 py-2 text-sm font-medium text-gray-300 hover:bg-gray-800">GP Marketplace</Link>
+            <Link prefetch={false} href="/flash-deals" onClick={() => setMobileOpen(false)} className="min-h-11 rounded-lg px-3 py-3 text-sm font-semibold text-amber-200 hover:bg-gray-800">⚡ Flash Deals</Link>
+            <Link prefetch={false} href="/price-guide" onClick={() => setMobileOpen(false)} className="rounded-lg px-3 py-2 text-sm font-medium text-gray-300 hover:bg-gray-800">Check my Resale Price</Link>
+            <Link prefetch={false} href="/looking-for" onClick={() => setMobileOpen(false)} className="rounded-lg px-3 py-2 text-sm font-medium text-gray-300 hover:bg-gray-800">Looking For</Link>
+            <Link prefetch={false} href="/listings/new" onClick={() => setMobileOpen(false)} className="rounded-lg px-3 py-2 text-sm font-semibold text-teal-400 hover:bg-gray-800">+ List a Shoe</Link>
             {user && (
               <>
-                <Link href="/buying" onClick={() => setMobileOpen(false)} className="min-h-11 rounded-lg px-3 py-3 text-sm font-semibold text-teal-300 hover:bg-gray-800">My Buying</Link>
-                <Link href="/messages" onClick={() => setMobileOpen(false)} className="min-h-11 rounded-lg px-3 py-3 text-sm font-medium text-gray-300 hover:bg-gray-800">Messages</Link>
+                <Link prefetch={false} href="/buying" onClick={() => setMobileOpen(false)} className="min-h-11 rounded-lg px-3 py-3 text-sm font-semibold text-teal-300 hover:bg-gray-800">My Buying</Link>
+                <Link prefetch={false} href="/messages" onClick={() => setMobileOpen(false)} className="min-h-11 rounded-lg px-3 py-3 text-sm font-medium text-gray-300 hover:bg-gray-800">Messages</Link>
                 {ownedShopSlug && (
-                  <Link href="/shop/dashboard" onClick={() => setMobileOpen(false)} className="rounded-lg px-3 py-2 text-sm font-medium text-teal-300 hover:bg-gray-800">Shop Dashboard</Link>
+                  <Link prefetch={false} href="/shop/dashboard" onClick={() => setMobileOpen(false)} className="rounded-lg px-3 py-2 text-sm font-medium text-teal-300 hover:bg-gray-800">Shop Dashboard</Link>
                 )}
               </>
             )}
@@ -448,6 +455,7 @@ function GpCoinPill({
 
   return (
     <Link
+      prefetch={false}
       href="/coins"
       className={className}
       aria-label={`${coins.toLocaleString('en-PH')} GP Coins`}
@@ -484,13 +492,14 @@ function GpCoinIntroModal({ onClose }: { onClose: () => void }) {
         </div>
         <p className="mt-3 text-sm leading-6 text-gray-300">
           Sell your running shoes in Go Pair PH and earn GoPair Coins. Add a new listing{' '}
-          <Link href="/listings/new" onClick={onClose} className="font-semibold text-amber-200 hover:text-amber-100">
+          <Link prefetch={false} href="/listings/new" onClick={onClose} className="font-semibold text-amber-200 hover:text-amber-100">
             here
           </Link>
           .
         </p>
         <p className="mt-2 text-sm leading-6 text-gray-300">Use 20 GP Coins (₱10 value) to promote a 24-hour Flash Deal. Earn coins by listing and sharing, or buy coins through secure PayMongo checkout.</p>
         <Link
+          prefetch={false}
           href="/coins"
           onClick={onClose}
           className="mt-4 inline-flex min-h-11 w-full items-center justify-center rounded-lg bg-teal-600 px-4 text-sm font-bold text-white transition-colors hover:bg-teal-500"

@@ -1,5 +1,6 @@
 export const dynamic = 'force-dynamic';
 
+import { cache } from 'react';
 import { notFound, redirect } from 'next/navigation';
 import Link from 'next/link';
 import { compareListingFreshness } from '@/lib/listingFreshness';
@@ -193,7 +194,8 @@ export async function generateMetadata({ params }: { params: { id: string } }): 
   };
 }
 
-async function getShoe(id: string): Promise<Shoe | null> {
+// Share this read between metadata and the page within this request only.
+const getShoe = cache(async function getShoe(id: string): Promise<Shoe | null> {
   const supabase = createClient();
   const query = supabase
     .from('shoes')
@@ -204,7 +206,7 @@ async function getShoe(id: string): Promise<Shoe | null> {
     : await query.eq('slug', id).single();
 
   return data ? withFlashDealPrice(data as Shoe) : null;
-}
+});
 
 async function getShoeByRouteParam(id: string): Promise<Shoe | null> {
   const shoe = await getShoe(id);

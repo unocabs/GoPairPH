@@ -1,6 +1,5 @@
 'use client';
 
-import Link from 'next/link';
 import { useState } from 'react';
 import { useSession } from '@/hooks/useSession';
 import { trackMarketplaceAction } from '@/lib/analytics';
@@ -85,7 +84,7 @@ export function SaveListingButton({
   if (variant === 'button') {
     if (shouldLinkToSignIn) {
       return (
-        <Link
+        <a
           href={signInHref!}
           className={cn(
             'inline-flex w-full items-center justify-center gap-2 rounded-lg border border-gray-700 bg-slate-950/40 px-4 py-2 text-sm font-semibold text-gray-300 transition-colors hover:bg-slate-900 hover:text-gray-100',
@@ -94,7 +93,7 @@ export function SaveListingButton({
         >
           <HeartIcon filled={false} />
           Sign in to Save Pair
-        </Link>
+        </a>
       );
     }
 
@@ -128,7 +127,7 @@ export function SaveListingButton({
 
   if (shouldLinkToSignIn) {
     return (
-      <Link
+      <a
         href={signInHref!}
         title="Sign in to Save Pair"
         aria-label="Sign in to Save Pair"
@@ -142,7 +141,7 @@ export function SaveListingButton({
         {saveCount > 0 && (
           <span className="text-[11px] font-bold leading-none tabular-nums">{countLabel}</span>
         )}
-      </Link>
+      </a>
     );
   }
 

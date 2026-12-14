@@ -155,7 +155,7 @@ export function ListingCard({ shoe, currentProfileId, currentProfileIsAdmin = fa
         : isOwner ? 'border-teal-500/60 hover:border-teal-400' : 'border-white/[0.08] hover:border-teal-400/30'
     )} style={themedCardStyle} data-browse-listing-id={shoe.id}>
       {/* Clickable area navigates to listing */}
-      <Link href={listingPath} className="group flex flex-1 flex-col">
+      <Link prefetch={false} href={listingPath} className="group flex flex-1 flex-col">
         {/* Image */}
         <div className="relative aspect-square bg-slate-950" style={theme ? { backgroundColor: theme.surfaceStrong } : undefined}>
           {imageUrl ? (
@@ -326,12 +326,13 @@ export function ListingCard({ shoe, currentProfileId, currentProfileIsAdmin = fa
       </Link>
 
       {isOwner && shoe.running_relevance_flagged && (
-        <Link href={getListingPath(shoe)} className="mx-3 mb-3 block rounded-lg border border-amber-300/20 bg-amber-500/[0.04] p-3 text-xs leading-5 text-amber-100">
+        <Link prefetch={false} href={getListingPath(shoe)} className="mx-3 mb-3 block rounded-lg border border-amber-300/20 bg-amber-500/[0.04] p-3 text-xs leading-5 text-amber-100">
           These may not be running shoes, so this listing appears lower in discovery. Open your listing to request an admin review.
         </Link>
       )}
       {isOwner && shoe.shop_id && shoe.inventory_mode === 'multi' && shoe.status === 'active' && !shoe.has_stock && (
         <Link
+          prefetch={false}
           href={`/listings/${shoe.id}/edit#variants`}
           className="block px-3 pb-3 -mt-1 text-center text-xs font-semibold text-teal-400 hover:text-teal-300 transition-colors"
           style={themedAccentStyle}
@@ -400,7 +401,7 @@ export function ListingCard({ shoe, currentProfileId, currentProfileIsAdmin = fa
 
       {/* Action buttons — outside Link to avoid nested interactive elements */}
       <div className="mt-auto space-y-2 px-3.5 pb-3.5">
-        {isOwner && shoe.status === 'active' && shoe.listing_type === 'for_sale' && <Link href={`/flash-deals/new?listing=${shoe.id}`} className="flex min-h-11 w-full items-center justify-center rounded-lg border border-amber-200/25 bg-amber-200/[0.04] px-2 py-2 text-center text-xs font-bold text-amber-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-400">{flashLive ? '⚡ Manage flash deal' : '⚡ Start flash deal · 20 GP'}</Link>}
+        {isOwner && shoe.status === 'active' && shoe.listing_type === 'for_sale' && <Link prefetch={false} href={`/flash-deals/new?listing=${shoe.id}`} className="flex min-h-11 w-full items-center justify-center rounded-lg border border-amber-200/25 bg-amber-200/[0.04] px-2 py-2 text-center text-xs font-bold text-amber-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-400">{flashLive ? '⚡ Manage flash deal' : '⚡ Start flash deal · 20 GP'}</Link>}
         {isOwner ? (
           shoe.status !== 'active' ? (
             <div className="rounded-lg border border-white/[0.08] bg-slate-950/55 px-3 py-2 text-center text-xs font-semibold uppercase tracking-[0.14em] text-gray-500">
@@ -408,6 +409,7 @@ export function ListingCard({ shoe, currentProfileId, currentProfileIsAdmin = fa
             </div>
           ) : offerCount > 0 ? (
             <Link
+              prefetch={false}
               href="/profile?tab=purchases"
               className="flex w-full items-center justify-center rounded-lg border border-sky-700 bg-sky-950/70 px-3 py-2 text-sm font-semibold text-sky-200 transition-colors hover:border-sky-500 hover:bg-sky-900/70"
             >
@@ -415,6 +417,7 @@ export function ListingCard({ shoe, currentProfileId, currentProfileIsAdmin = fa
             </Link>
           ) : needsPhotoHelp ? (
             <Link
+              prefetch={false}
               href={`/listings/${shoe.id}/edit#photos`}
               className="flex w-full items-center justify-center rounded-lg border border-amber-700 bg-amber-950/60 px-3 py-2 text-sm font-semibold text-amber-200 transition-colors hover:border-amber-500 hover:bg-amber-900/60"
             >
@@ -442,7 +445,7 @@ export function ListingCard({ shoe, currentProfileId, currentProfileIsAdmin = fa
         ) : submitted ? (
             <div className="rounded-lg border border-teal-800 bg-teal-950 px-3 py-2 text-xs text-teal-400 text-center" style={theme ? { borderColor: theme.border, backgroundColor: theme.surfaceStrong, color: theme.accent } : undefined}>
               <p>{showDonate ? 'Free pair request sent. Track it in Sent Offers.' : 'Offer sent. Track it in Sent Offers.'}</p>
-              <Link href="/profile?tab=offers" className="mt-1 inline-flex font-semibold text-teal-100 underline underline-offset-2 hover:text-white">
+              <Link prefetch={false} href="/profile?tab=offers" className="mt-1 inline-flex font-semibold text-teal-100 underline underline-offset-2 hover:text-white">
                 View Sent Offers
               </Link>
             </div>
@@ -452,13 +455,13 @@ export function ListingCard({ shoe, currentProfileId, currentProfileIsAdmin = fa
             </div>
           ) : showSaleActions && !currentProfileId ? (
             <div className="flex gap-2">
-              <Link
+              <a
                 href={signInHref}
                 className="flex h-9 min-w-0 flex-1 items-center justify-center rounded-lg bg-teal-600 px-2 text-center text-[13px] font-semibold text-white transition-colors hover:bg-teal-500"
                 style={theme ? { backgroundColor: theme.accent, color: theme.accentText } : undefined}
               >
                 {shoe.shop_id ? 'Place Order' : 'Send Offer'}
-              </Link>
+              </a>
               {renderChatAction(shoe.shop_id ? 'Place Order' : 'Send Offer', { sendOfferHref: signInHref })}
             </div>
           ) : showBuy ? (
@@ -482,6 +485,7 @@ export function ListingCard({ shoe, currentProfileId, currentProfileIsAdmin = fa
           ) : showPlaceOrder ? (
             <div className="flex gap-2">
               <Link
+                prefetch={false}
                 href={listingPath}
                 className="flex h-9 min-w-0 flex-1 items-center justify-center rounded-lg bg-teal-600 px-2 text-center text-[13px] font-semibold text-white transition-colors hover:bg-teal-500"
                 style={theme ? { backgroundColor: theme.accent, color: theme.accentText } : undefined}

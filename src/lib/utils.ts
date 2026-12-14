@@ -9,13 +9,16 @@ export function cn(...inputs: ClassValue[]) {
   return twMerge(clsx(inputs));
 }
 
+// ICU formatter construction is expensive when server-rendering a grid. Reuse
+// the immutable formatter instead of constructing one for every price label.
+const pesoFormatter = new Intl.NumberFormat('en-PH', {
+  style: 'currency',
+  currency: 'PHP',
+  minimumFractionDigits: 0,
+});
+
 export function formatPrice(price: number | null): string {
-  if (price === null) return '';
-  return new Intl.NumberFormat('en-PH', {
-    style: 'currency',
-    currency: 'PHP',
-    minimumFractionDigits: 0,
-  }).format(price);
+  return price === null ? '' : pesoFormatter.format(price);
 }
 
 export function formatMileage(mileageKm: number | null | undefined): string {
